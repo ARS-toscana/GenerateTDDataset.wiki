@@ -4,16 +4,17 @@
 
 ## Context
 
-GenerateTDDataset ...
+The concepts of time-dependent (TD) variables, TD-variable dataset, TD-single-variable dataset and TD-multi-variable dataset are described in the page [Datasets of TD variables](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables), ...
 
 ## Purpose
 
+GenerateTDDataset ...
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
 
 ## Structure of input data
 
- the concept of TD variables is described in the page [Datasets of TD variables](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables), and the specific data model of this input dataset is described in the subsection Data model of the TD_variables_datasets dataset(s)
+ 
 
 ...
 
