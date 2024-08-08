@@ -36,7 +36,7 @@ GenerateTDDataset takes as input two TD datasets and generates a third TD datase
 
 ## Structure of input data
 
-The input are two TD data.table objects, each having 
+The input is a pair TD data.table objects, each having 
 - a unique variable storing the unit of observation (UoO), 
 - two variables storing the start and end of validity period (can be of format integer, Date or IDate, and must be the same across the two datasets); 
 - a list of TD variables; supported formats are: integer, numeric, character, factor, Date, IDate, and logical 
@@ -77,20 +77,68 @@ output <- GenerateTDDataset(datasets,
                               start_d_vars,
                               end_d_vars,
                               TD_variables,
+                              keep_observed_by = "either",
+                              keep_auxiliary_variables = F,
                               default_value_for_unobserved = list(),
                               baseline_value = list(),
-                              TD_variables_with_definite_value = c(),
-                              keep_auxiliary_variables = F,
-                              keep_observed_by = "either"
+                              TD_variables_with_definite_value = c()
                     ) 
 ```
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
 
+<b>Arguments describing the input</b>
 
-<i>...</i>
+<i>datasets</i>
 
 ...
+
+<i>UoO_vars</i>
+
+...
+
+<i>start_d_vars</i>
+
+...
+
+
+<i>end_d_vars</i>
+
+...
+
+<i>TD_variables</i>
+
+...
+
+
+<b>Arguments describing the options for the output</b>
+
+<i>keep_observed_by (default: 'either')</i>
+
+This character argument has the following admitted values
+
+- either: it means that all periods observed in at least one of the input datasets are retained (default)
+- first: it means that all periods observed in the first input dataset are retained, irrespective of whether they are observed in the second
+- second: it means that all periods observed in the second input dataset are retained, irrespective of whether they are observed in the first
+- both: it means only periods observed in both input datasets are retained
+- none: it means also periods unobserved by either input datasets are retained (for example, if there is a period that is a 'hole' in both datasets, with this option it is retained)
+
+<i>keep_auxiliary_variables (default: F)</i>
+
+...
+
+<i>default_value_for_unobserved</i>
+
+...
+
+<i>baseline_value</i>
+
+...
+
+<i>TD_variables_with_definite_value</i>
+
+...
+
 
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
