@@ -1,12 +1,12 @@
 ## Contents
 
-* Context
-* Purpose
-* Structure of input data
-* Structure of output
-* More details
-* Arguments of the function
-* Examples
+* [Context](https://github.com/ARS-toscana/GenerateTDDataset/wiki#context)
+* [Purpose](https://github.com/ARS-toscana/GenerateTDDataset/wiki#purpose)
+* [Structure of input data](https://github.com/ARS-toscana/GenerateTDDataset/wiki#structure-of-input-data)
+* [Structure of output](https://github.com/ARS-toscana/GenerateTDDataset/wiki#structure-of-output)
+* [More details](https://github.com/ARS-toscana/GenerateTDDataset/wiki#more-details)
+* [Arguments of the function](https://github.com/ARS-toscana/GenerateTDDataset/wiki#more-details)
+* [Examples](https://github.com/ARS-toscana/GenerateTDDataset/wiki#examples)
 
 
 ## Context
@@ -103,6 +103,6 @@ In [Example 1](https://github.com/ARS-toscana/GenerateTDDataset/tree/main/Exampl
 
 ### Example 2
 
-In [Example 2](https://github.com/ARS-toscana/GenerateTDDataset/tree/main/Examples/Example%202)...
+In [Example 2](https://github.com/ARS-toscana/GenerateTDDataset/tree/main/Examples/Example%202) ...
 
 
