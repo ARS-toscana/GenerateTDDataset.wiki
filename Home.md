@@ -36,7 +36,7 @@ GenerateTDDataset takes as input two TD datasets and generates a third TD datase
 
 ## Structure of input data
 
-Input are two TD data.table objects, each having 
+The input are two TD data.table objects, each having 
 - a unique variable storing the unit of observation (UoO), 
 - two variables storing the start and end of validity period (can be of format integer, Date or IDate, and must be the same across the two datasets); 
 - a list of TD variables; supported formats are: integer, numeric, character, factor, Date, IDate, and logical 
@@ -48,7 +48,7 @@ Note that the intervals of validity periods cannot overlap, but they may have 'h
 
 ## Structure of output
 
-The output dataset is a data.table object having
+The output is a data.table object having
 
 - a unique variable storing the unit of observation, the name is the same as in the first input dataset
 - two variables storing the start and end of validity period, the name are the same as in the first input dataset
@@ -58,7 +58,7 @@ The output dataset is a data.table object having
    - observed_<i>i</i> (binary): stores whether the value of variables originating from the <i>i</i>-th input dataset were observed or not in the records' period
    - first_day_observed_<i>i</i> and last_day_observed_<i>i</i>: this stores the start of the first period of validity and the end of the last period of validity of the UoO in the <i>i</i>-th input dataset.
 
-...
+The auxiliary functions can be used during postprocessing to decide which values must be assigned to the TD variables during the periods when they were not observed in their original input dataset, if any. The function offers some options to assign such values during the execution. In the following section the options are described in morer detail.
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
 
@@ -95,28 +95,14 @@ output <- GenerateTDDataset(datasets,
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
 
-
-
-## Subfunctions
-
-...
-
-[Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
-
-
-
-## Flow of the function
-
-...
-
-[Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
-
-
-
 ## Examples
 
 ### Example 1
 
-...
+In [Example 1](https://github.com/ARS-toscana/GenerateTDDataset/tree/main/Examples/Example%201) ...
+
+### Example 2
+
+In [Example 2](https://github.com/ARS-toscana/GenerateTDDataset/tree/main/Examples/Example%202)...
 
 
