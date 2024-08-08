@@ -26,7 +26,7 @@ In this example, P01 is a unique unit of observation (UoO: in this case, person_
 
 TD datasets are used for many purposes when conducting observational studies using databases, for example using the [ConcePTION pipeline](https://github.com/IMI-ConcePTION/ConceptionTools/wiki). For example this is the format of input datasets for many functions, including [CountPersonTime](https://github.com/IMI-ConcePTION/CountPersonTime) and [GenerateMatchedDataset](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki).
 
-If a second TD dataset is available on the same units of observations, merging the two datasets is non-trivial: they cannot be simply bound, because the periods of validity of the TD variables of the second dataset may overlap the periods of validity of the first dataset.
+If a second TD dataset is available on the same units of observations, merging the two datasets is non-trivial: they cannot be simply bound, because the periods of validity of the TD variables of the second dataset may overlap the periods of validity of the first dataset, and periods observed in one dataset may not be observed in the other. This function supports the management of this situation.
 
 ## Purpose
 
