@@ -22,7 +22,9 @@ The concepts of TD variables, TD-variable dataset, TD-single-variable dataset an
 |P01|28|720|Rome|23Oct2022|4|
 |P01|721|760|Rome|23Oct2022|5|
 
-In this example, P01 is a unique unit of observation (person_id), and in the dataset there are 3 TD variables of format character (address), date (last vaccination) and integer (number_of_medicines). The periods of validity of each variable are the intevals of time between start_date and end_date: this means that between day 1 and day 15 P01 lives in Berlin, their most recent vaccination was in 15 January 2012, and their number of medicines was 4. In a TD dataset periods of validity of of the same unit of observation cannot overlap. 
+In this example, P01 is a unique unit of observation (person_id), and in the dataset there are 3 TD variables of format character (address), date (last vaccination) and integer (number_of_medicines). The periods of validity of each variable are the intevals of time between start_date and end_date: this means that between day 1 and day 15 P01 lives in Berlin, their most recent vaccination was in 15 January 2012, and their number of medicines was 4. In a TD dataset periods of validity of the same unit of observation cannot overlap, because this would open room for ambiguity in the value of the variables during the overlapping periods. 
+
+TD datasets are used for many purposes when conducting observational studies using databases, for example using the [ConcePTION pipeline](https://github.com/IMI-ConcePTION/ConceptionTools/wiki). For example this is the format of input datasets for many functions, including [CountPersonTime](https://github.com/IMI-ConcePTION/CountPersonTime) and [GenerateMatchedDataset](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki).
 
 If a second TD dataset is available on the same units of observations, merging the two datasets is non-trivial: they cannot be simply bound, because the periods of validity of the TD variables of the second dataset may overlap the periods of validity of the first dataset.
 
