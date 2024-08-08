@@ -13,7 +13,7 @@
 
 Time-dependent variables, in brief, TD variables, are variables storing a state of the unit of observation whose value may change across time. An example may be the address, or the history of covid infections, or ageband.
 
-The concepts of TD variables, TD-variable dataset, TD-single-variable dataset and TD-multi-variable dataset are described in the page [Datasets of TD variables](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables). In short, a TD-variable dataset has the following format
+The concepts of TD variables and TD dataset are described in detail in the page [Datasets of TD variables](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables). In short, a TD dataset has the following format
 
 |person_id|start_date|end_date|value_of_address|value_of_date_last_vaccination|value_of_number_of_medicines|
 |----------|----------|----------|----------|----------|----------|
@@ -22,7 +22,7 @@ The concepts of TD variables, TD-variable dataset, TD-single-variable dataset an
 |P01|28|720|Rome|23Oct2022|4|
 |P01|721|760|Rome|23Oct2022|5|
 
-In this example, P01 is a unique unit of observation (person_id), and in the dataset there are 3 TD variables of format character (address), date (last vaccination) and integer (number_of_medicines). The periods of validity of each variable are the intevals of time between start_date and end_date: this means that between day 1 and day 15 P01 lives in Berlin, their most recent vaccination was in 15 January 2012, and their number of medicines was 4. In a TD dataset periods of validity of the same unit of observation cannot overlap, because this would open room for ambiguity in the value of the variables during the overlapping periods. 
+In this example, P01 is a unique unit of observation (UoO: in this case, person_id), and in the dataset there are 3 TD variables of format character (address), date (last vaccination) and integer (number_of_medicines). The periods of validity of each variable are the intevals of time between start_date and end_date: this means that between day 1 and day 15 P01 lives in Berlin, their most recent vaccination was in 15 January 2012, and their number of medicines was 4. In a TD dataset periods of validity of the same unit of observation cannot overlap, because this would open room for ambiguity in the value of the variables during the overlapping periods. As an option, the dataset may also have time-independent (TI) variables, that is, variables that have the same content across all the record sof the same UoO
 
 TD datasets are used for many purposes when conducting observational studies using databases, for example using the [ConcePTION pipeline](https://github.com/IMI-ConcePTION/ConceptionTools/wiki). For example this is the format of input datasets for many functions, including [CountPersonTime](https://github.com/IMI-ConcePTION/CountPersonTime) and [GenerateMatchedDataset](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki).
 
@@ -30,7 +30,7 @@ If a second TD dataset is available on the same units of observations, merging t
 
 ## Purpose
 
-GenerateTDDataset takes as input two TD datasets and generates a third TD dataset where all the variables are listed with updated, non-overlapping periods of validity. If the periods of observations of the two datasets are different, the function provides options to assign the value of the TD variables during the unobserved periods.
+GenerateTDDataset takes as input two TD datasets and generates a third TD dataset where all the variables are listed with updated, non-overlapping periods of validity. If the periods of observations of the two datasets are different, i.e., the period from the start of the first validity period to the end of the last validity period are not the same, the function provides options to assign the value of the TD variables during the unobserved periods.
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
 
@@ -38,17 +38,25 @@ GenerateTDDataset takes as input two TD datasets and generates a third TD datase
 
 Input are two TD data.table objects, each having 
 - a unique variable storing the unit of observation (UoO), 
-- two variables storing the start and end of validity period (can be of format integer, Date or IDate); 
-- a list of TD variables
-- as an option, they may have other variables as well, but is so, they must have the same value across all the records with the same UoO
+- two variables storing the start and end of validity period (can be of format integer, Date or IDate, and must be the same across the two datasets); 
+- a list of TD variables; supported formats are: integer, numeric, character, factor, Date, IDate, and logical 
+- as an option, the dataset may have other variables as well, but is so, they must have the same value across all the records with the same UoO, that is, they must be TI variables
 
-Note that the intervals of validity periods cannot overlapè, but they may have 'holes', that is, there may be internal periods of time when the TD variables are unobserved.
+Note that the intervals of validity periods cannot overlap, but they may have 'holes', that is, there may be internal periods of time when the TD variables are unobserved. Moreover, the list of TD variables of the first dataset cannot have names in common with the list of TD variables of the second dataset. 
  
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
 
 ## Structure of output
 
- 
+The output dataset is a data.table object having
+
+- a unique variable storing the unit of observation, the name is the same as in the first input dataset
+- two variables storing the start and end of validity period, the name are the same as in the first input dataset
+- a list of TD variables, which is the union of the two lists in the input datasets
+- if the input datasets had TI variables, they are also included in the output
+- as an option, the output may also have 6 auxiliary variables calculated by the function (<i>i</i> is 1 or 2): 
+   - observed_<i>i</i> (binary): stores whether the value of variables originating from the <i>i</i>-th input dataset were observed or not in the records' period
+   - first_day_observed_<i>i</i> and last_day_observed_<i>i</i>: this stores the start of the first period of validity and the end of the last period of validity of the UoO in the <i>i</i>-th input dataset.
 
 ...
 
