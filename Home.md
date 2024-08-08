@@ -1,12 +1,28 @@
 ## Contents
 
-* 
+* Context
+* Purpose
+* Structure of input data
+* Structure of output
+* More details
+* Arguments of the function
+* Examples
+
 
 ## Context
 
 Time-dependent variables, in brief, TD variables, are variables storing a state of the unit of observation whose value may change across time. An example may be the address, or the history of covid infections, or ageband.
 
-The concepts of TD variables, TD-variable dataset, TD-single-variable dataset and TD-multi-variable dataset are described in the page [Datasets of TD variables](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables), ...
+The concepts of TD variables, TD-variable dataset, TD-single-variable dataset and TD-multi-variable dataset are described in the page [Datasets of TD variables](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables). In short, a TD-variable dataset has the following format
+
+|person_id|start_date|end_date|value_of_address|value_of_date_last_vaccination|value_of_number_of_medicines|
+|----------|----------|----------|----------|----------|----------|
+|P01|1|15|Berlin|15Jan2012|4|
+|P01|16|27|Berlin|23Oct2022|4|
+|P01|28|720|Rome|23Oct2022|4|
+|P01|721|760|Rome|23Oct2022|5|
+
+In this example, P01 is a unique unit of observation (person_id), and in the dataset there are 3 TD variables of format character (address) date (last vaccination) nd integer (number_of_medicines).
 
 ## Purpose
 
@@ -22,7 +38,15 @@ GenerateTDDataset ...
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
 
-## Notes
+## Structure of output
+
+ 
+
+...
+
+[Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
+
+## More details
 
 ...
 
@@ -32,8 +56,16 @@ GenerateTDDataset ...
 
 
 ```
-output <- GenerateTDDataset(
-                    ...
+output <- GenerateTDDataset(datasets,
+                              UoO_vars, 
+                              start_d_vars,
+                              end_d_vars,
+                              TD_variables,
+                              default_value_for_unobserved = list(),
+                              baseline_value = list(),
+                              TD_variables_with_definite_value = c(),
+                              keep_auxiliary_variables = F,
+                              keep_observed_by = "either"
                     ) 
 ```
 
