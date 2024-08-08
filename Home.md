@@ -30,16 +30,20 @@ If a second TD dataset is available on the same units of observations, merging t
 
 ## Purpose
 
-GenerateTDDataset takes as input two TD dataset and generates a third TD dataset where all the variables are listed with updated, non-overlapping periods of validity. If the periods of observations of the two datasets are different, the function provides options to assign the value of the TD variables during the unobserved periods.
+GenerateTDDataset takes as input two TD datasets and generates a third TD dataset where all the variables are listed with updated, non-overlapping periods of validity. If the periods of observations of the two datasets are different, the function provides options to assign the value of the TD variables during the unobserved periods.
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
 
 ## Structure of input data
 
+Input are two TD data.table objects, each having 
+- a unique variable storing the unit of observation (UoO), 
+- two variables storing the start and end of validity period (can be of format integer, Date or IDate); 
+- a list of TD variables
+- as an option, they may have other variables as well, but is so, they must have the same value across all the records with the same UoO
+
+Note that the intervals of validity periods cannot overlapè, but they may have 'holes', that is, there may be internal periods of time when the TD variables are unobserved.
  
-
-...
-
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
 
 ## Structure of output
