@@ -58,7 +58,7 @@ The output is a data.table object having
    - observed_<i>i</i> (binary): stores whether the value of variables originating from the <i>i</i>-th input dataset were observed or not in the records' period
    - first_day_observed_<i>i</i> and last_day_observed_<i>i</i>: this stores the start of the first period of validity and the end of the last period of validity of the UoO in the <i>i</i>-th input dataset.
 
-The auxiliary functions can be used during postprocessing to decide which values must be assigned to the TD variables during the periods when they were not observed in their original input dataset, if any. The function offers some options to assign such values during the execution. In the following section the options are described in morer detail.
+The user, indeed, may decide to retain in the output datasets also periods of time when one of the two dataset is not observed. The option <i>keep_observed_by</i> determines which records are retained in the output datasets: with option <i>both</i> only periods of times that are valid for both datasets are retained, but with other options unobserved periods may be included in the output. The auxiliary variables can be used during postprocessing if to decide which values must be assigned to the TD variables during the periods when they were not observed in their original input dataset, if any. The function offers some options to assign such values during the execution, but, by default, variables are left NA during unobserved periods. In the following section the options are described in morer detail.
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
 
