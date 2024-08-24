@@ -262,7 +262,7 @@ Output (output.csv):
 
 ### Example 3
 
-In [Example 3](https://github.com/ARS-toscana/GenerateTDDataset/tree/main/Examples/Example%302) we revisit the scenario similar to Example 2 but with different assumptions regarding the handling of unobserved periods for the variables in the second dataset. The assumptions include diabetes being assumed chronic with a baseline value, most_recent_vaccine assumed observed when administered, and periods of use_of_aspirin assumed observed with an assumption of 0 for unobserved periods. This example displays the functionality of assigning baseline values, handling unobserved periods with specific assumptions, defining default values for unobserved periods, and specifying certain variables as having definite values.
+In [Example 3](https://github.com/ARS-toscana/GenerateTDDataset/tree/main/Examples/Example%203) we revisit the scenario similar to Example 2 but with different assumptions regarding the handling of unobserved periods for the variables in the second dataset. The assumptions include diabetes being assumed chronic with a baseline value, most_recent_vaccine assumed observed when administered, and periods of use_of_aspirin assumed observed with an assumption of 0 for unobserved periods. This example displays the functionality of assigning baseline values, handling unobserved periods with specific assumptions, defining default values for unobserved periods, and specifying certain variables as having definite values.
 
 
 Cohort and Variables Dataset (cohort_and_vars.csv):
