@@ -202,6 +202,56 @@ Output Dataset (output.csv):
 
 ### Example 2
 
-In [Example 2](https://github.com/ARS-toscana/GenerateTDDataset/tree/main/Examples/Example%202) ...
+[Example 2](https://github.com/ARS-toscana/GenerateTDDataset/tree/main/Examples/Example%202) showcases a slightly more complex scenario where a cohort dataset with additional variables is merged with another dataset containing partially unobserved variables. The functionalities demonstrated in this example include dealing with missing values in variables, handling completely missing unique identifiers, retaining auxiliary variables, specifying time-dependent variables, and managing unobserved periods for variables in the output dataset.
+
+Cohort and Variables Dataset (cohort_and_vars.csv):
+
+| person_id | study_entry | study_exit | st_d | end_d | in_study | city         |
+|-----------|-------------|------------|------|-------|----------|--------------|
+| P01       | 1           | 500        | 1    | 200   | 1        | Rome         |
+| P01       | 1           | 500        | 201  | 300   | 1        | Nairobi      |
+| P01       | 1           | 500        | 301  | 500   | 1        | Vancouver    |
+| P02       | 1           | 500        | 1    | 150   | 1        | Sidney       |
+| P02       | 1           | 500        | 151  | 500   | 1        | Rio de Janeiro |
+| P03       | 1           | 500        | 1    | 500   | 1        | Shanghai     |
+| P04       | 1           | 500        | 1    | 500   | 1        | Lahore       |
+
+Other Variables Dataset (other_vars.csv):
+
+| person_id | st_d | end_d | diabetes | most_recent_vaccine | use_of_aspirin |
+|-----------|------|-------|----------|---------------------|----------------|
+| P01       | 10   | 200   | 1        |                     | 1              |
+| P01       | 201  | 250   | 1        | 201                 | 0              |
+| P02       | 200  | 500   | 1        |                     | 1              |
+| P03       | 400  | 500   |          | 400                 | 1              |
+
+Function Call
+
+```
+outputTD <- GenerateTDDataset(datasets = list(cohort_and_vars, other_vars),
+                              UoO_vars = c("person_id", "person_id"),
+                              start_d_vars = c("st_d", "st_d"),
+                              end_d_vars = c("end_d", " end_d"),
+                              TD_variables = list(list("in_study", "city"), list("diabetes", "most_recent_vaccine", "use_of_aspirin")),
+                              keep_auxiliary_variables = TRUE,
+                              keep_periods_observed_by = "none",
+                              keep_UoOs_observed_by = "first"
+                              #,
+                              )
+```
+Output (output.csv):
 
 
+| person_id | study_entry | study_exit | st_d | end_d | in_study | city         | diabetes | most_recent_vaccine | use_of_aspirin | observed_1 | observed_2 | first_day_observed_1 | last_day_observed_1 | first_day_observed_2 | last_day_observed_2 |
+|-----------|-------------|------------|------|-------|----------|--------------|---------|---------------------|----------------|------------|------------|----------------------|---------------------|----------------------|---------------------|
+| P01       | 1           | 500        | 1    | 9     | 1        | Rome         |         |                     | 1              | 1          | 0          | 1                    | 500                 | 10                   | 250                 |
+| P01       | 1           | 500        | 10   | 200   | 1        | Rome         | 1       |                     | 1              | 1          | 1          | 1                    | 500                 | 10                   | 250                 |
+| P01       | 1           | 500        | 201  | 250   | 1        | Nairobi      | 1       | 201                 | 0              | 1          | 1          | 1                    | 500                 | 10                   | 250                 |
+| P01       | 1           | 500        | 251  | 300   | 1        | Nairobi      |         |                     | 1              | 1          | 0          | 1                    | 500                 | 10                   | 250                 |
+| P01       | 1           | 500        | 301  | 500   | 1        | Vancouver    |         |                     | 1              | 1          | 0          | 1                    | 500                 | 10                   | 250                 |
+| P02       | 1           | 500        | 1    | 150   | 1        | Sidney       |         |                     | 1              | 1          | 0          | 1                    | 500                 | 200                  | 500                 |
+| P02       | 1           | 500        | 151  | 199   | 1        | Rio de Janeiro |         |                     | 1              | 1          | 0          | 1                    | 500                 | 200                  | 500                 |
+| P02       | 1           | 500        | 200  | 500   | 1        | Rio de Janeiro | 1       |                     | 1              | 1          | 1          | 1                    | 500                 | 200                  | 500                 |
+| P03       | 1           | 500        | 1    | 399   | 1        | Shanghai     |         |                     | 1              | 1          | 0          | 1                    | 500                 | 400                  | 500                 |
+| P03       | 1           | 500        | 400  | 500   | 1        | Shanghai     |         | 400                 | 1              | 1          | 0          | 1                    | 500                 | 400                  | 500                 |
+| P04       | 1           | 500        | 1    | 500   | 1        | Lahore       |         |                     | 1              | 1          | 0          | 1                    | 500                 |                      |                     |
