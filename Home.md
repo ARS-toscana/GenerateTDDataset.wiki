@@ -120,7 +120,7 @@ This character argument has the following admitted values
 - first: it means that all periods observed in the first input dataset are retained, irrespective of whether they are observed in the second
 - second: it means that all periods observed in the second input dataset are retained, irrespective of whether they are observed in the first
 - both: it means only periods observed in both input datasets are retained
-- none: it means also periods unobserved by either input datasets are retained (for example, if there is a period that is a 'hole' in both datasets, with this option it is retained)
+- none: it means also periods unobserved by either input datasets are retained (for example, if there is a period that is a gap in both datasets, with this option it is retained)
 
 <i>keep_UoO_observed_by</i> 
 
@@ -136,11 +136,11 @@ Boolean. Determines whether 6 auxiliary variables calculated by the function are
 
 <i>default_value_for_unobserved</i>
 
-This list of lists has as arguments elements of the argument TD_variables. The element of the list corresponding to a TD variable must be of the same type as the variable, and contains the default value for that TD variable during unobserved periods. See Example 3 below.
+This list of lists has as arguments elements of the argument TD_variables. The element of the list corresponding to a TD variable must be of the same type as the variable, and contains the default value for that TD variable during unobserved periods. See [Example 3](https://github.com/ARS-toscana/GenerateTDDataset/wiki#example-3) below for an example of a function call with this argument.
 
 <i>baseline_value</i>
 
-This list of lists has as arguments elements of the argument TD_variables. The element of the list corresponding to a TD variable must be of the same type as the variable, and contains the baseline value for that TD variable. See Example 3 below.
+This list of lists has as arguments elements of the argument TD_variables. The element of the list corresponding to a TD variable must be of the same type as the variable, and contains the baseline value for that TD variable. See [Example 3](https://github.com/ARS-toscana/GenerateTDDataset/wiki#example-3) below for an example of a function call with this argument.
 
 <i>TD_variables_with_definite_value</i>
 
