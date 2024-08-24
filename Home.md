@@ -89,64 +89,40 @@ output <- GenerateTDDataset(datasets,
 
 <b>Arguments describing the input</b>
 
-<i>datasets</i>
+<i>datasets</i>: pair of data.table objects
 
-...
+<i>UoO_vars</i>: pair of variable names: variable in either dataset where the identifier of the unit of observation is stored
 
-<i>UoO_vars</i>
+<i>start_d_vars</i>: pair of variable names: variable in either dataset where the start of validity of the record is stored
 
-...
+<i>end_d_vars</i>: pair of variable names: variable in either dataset where the end of validity of the record is stored
 
-<i>start_d_vars</i>
-
-...
-
-
-<i>end_d_vars</i>
-
-...
-
-<i>TD_variables</i>
-
-...
-
+<i>TD_variables</i>: pair of lists of variable names: groups of time-dependent variables in either dataset
 
 <b>Arguments describing the options for the output</b>
 
-<i>keep_observed_by (default: 'either')</i>
-
+<i>keep_records_observed_by (default: 'either')</i>:
 This character argument has the following admitted values
 
-- either: it means that all periods observed in at least one of the input datasets are retained (default)
-- first: it means that all periods observed in the first input dataset are retained, irrespective of whether they are observed in the second
-- second: it means that all periods observed in the second input dataset are retained, irrespective of whether they are observed in the first
-- both: it means only periods observed in both input datasets are retained
-- none: it means also periods unobserved by either input datasets are retained (for example, if there is a period that is a 'hole' in both datasets, with this option it is retained)
+either: it means that all periods observed in at least one of the input datasets are retained (default)
+first: it means that all periods observed in the first input dataset are retained, irrespective of whether they are observed in the second
+second: it means that all periods observed in the second input dataset are retained, irrespective of whether they are observed in the first
+both: it means only periods observed in both input datasets are retained
+none: it means also periods unobserved by either input datasets are retained (for example, if there is a period that is a 'hole' in both datasets, with this option it is retained)
+<i>keep_UoO_observed_by</i>:
+This character argument has the following admitted values
 
-- <i>keep_UoO_observed_by</i> 
+either: it means that all UoOs observed in at least one of the input datasets are retained (default)
+first: it means that all UoOs observed in the first input dataset are retained, irrespective of whether they are observed in the second
+second: it means that all UoOs observed in the second input dataset are retained, irrespective of whether they are observed in the first
+both: it means only UoOs observed in both input datasets are retained
+<i>keep_auxiliary_variables (default: F)</i>: Determines whether 6 auxiliary variables calculated by the function are included in the output dataset
 
-This character argument has the following admitted values 
-- either: it means that all UoOs observed in at least one of the input datasets are retained (default) 
-- first: it means that all UoOs observed in the first input dataset are retained, irrespective of whether they are observed in the second 
-- second: it means that all UoOs observed in the second input dataset are retained, irrespective of whether they are observed in the first 
-- both: it means only UoOs observed in both input datasets are retained 
+<i>default_value_for_unobserved</i>: Default value for time-dependent variables during unobserved periods
 
-<i>keep_auxiliary_variables (default: F)</i>
+<i>baseline_value</i>: Baseline value for time-dependent variables
 
-...
-
-<i>default_value_for_unobserved</i>
-
-...
-
-<i>baseline_value</i>
-
-...
-
-<i>TD_variables_with_definite_value</i>
-
-...
-
+<i>TD_variables_with_definite_value</i>: List of variables that extend the last observed value to the future until a new observed value is encountered
 
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
