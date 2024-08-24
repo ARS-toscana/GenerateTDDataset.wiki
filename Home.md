@@ -150,10 +150,49 @@ This list contains elements of the argument TD_variables. The TD variables liste
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
 
 ## Examples
+Examples are available [at this link](https://github.com/ARS-toscana/GenerateTDDataset/tree/main/Examples). Clone the repository on your comuter to run them. Below are the explanations of each example.
 
 ### Example 1
 
-In [Example 1](https://github.com/ARS-toscana/GenerateTDDataset/tree/main/Examples/Example%201) ...
+Example 1 is available [at this link](https://github.com/ARS-toscana/GenerateTDDataset/tree/main/Examples/Example%201). In this Example 1, the GenerateTDDataset function is used to merge a cohort dataset with individual periods (cohort) and a variable dataset containing varying values over time. The functionalities displayed in this example include handling incomplete periods, filling missing values with NA, merging datasets based on unique identifiers, specifying time-dependent variables, and retaining auxiliary variables in the output dataset.
+
+Cohort Dataset (cohort.csv):
+
+| person_id | study_entry | study_exit | in_study |
+|-----------|-------------|------------|----------|
+| P01       | 1           | 500        | 1        |
+| P02       | 1           | 500        | 1        |
+| P03       | 1           | 500        | 1        |
+
+Variable Dataset (variable.csv):
+
+| person_id | st_d | end_d | var |
+|-----------|------|-------|-----|
+| P02       | 10   | 300   | A   |
+| P03       | 200  | 300   | B   |
+| P03       | 400  | 500   |     |
+
+Function Call
+
+```
+outputTD <- GenerateTDDataset(datasets = list(cohort, vardataset),
+                              UoO_vars = c("person_id", "person_id"),
+                              start_d_vars = c("study_entry", "st_d"),
+                              end_d_vars = c("study_exit", "end_d"),
+                              TD_variables = list(list("in_study"), list("var")),
+                              keep_auxiliary_variables = TRUE
+                              )
+
+```
+
+Output Dataset (output.csv):
+
+
+| person_id | study_entry | study_exit | in_study | var | observed_1 | st_d | observed_2 | first_day_observed_1 | last_day_observed_1 | first_day_observed_2 | last_day_observed_2 |
+|-----------|-------------|------------|----------|-----|------------|------|------------|----------------------|---------------------|----------------------|---------------------|
+| P01       | 1           | 500        | 1        |     | 1          |      | 0          | 1
+
+[Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
 
 ### Example 2
 
