@@ -77,7 +77,8 @@ output <- GenerateTDDataset(datasets,
                               start_d_vars,
                               end_d_vars,
                               TD_variables,
-                              keep_records_observed_by = "either",
+                              keep_periods_observed_by = "either",
+                              keep_UoOs_observed_by = "either",
                               keep_auxiliary_variables = F,
                               default_value_for_unobserved = list(),
                               baseline_value = list(),
@@ -102,7 +103,7 @@ output <- GenerateTDDataset(datasets,
 <b>Arguments describing the options for the output</b>
 <b>Arguments describing the options for the output</b>
 
-<i>keep_observed_by (default: 'either')</i>
+<i>keep_periods_observed_by (default: 'either')</i>
 
 This character argument has the following admitted values
 
@@ -112,7 +113,7 @@ This character argument has the following admitted values
 - both: it means only periods observed in both input datasets are retained
 - none: it means also periods unobserved by either input datasets are retained (for example, if there is a period that is a 'hole' in both datasets, with this option it is retained)
 
-- <i>keep_UoO_observed_by</i> 
+<i>keep_UoO_observed_by</i> 
 
 This character argument has the following admitted values 
 - either: it means that all UoOs observed in at least one of the input datasets are retained (default) 
