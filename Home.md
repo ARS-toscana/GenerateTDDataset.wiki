@@ -239,6 +239,7 @@ outputTD <- GenerateTDDataset(datasets = list(cohort_and_vars, other_vars),
                               #,
                               )
 ```
+
 Output (output.csv):
 
 
@@ -261,4 +262,56 @@ Output (output.csv):
 
 ### Example 3
 
-[Example 3](https://github.com/ARS-toscana/GenerateTDDataset/tree/main/Examples/Example%302) ...
+In [Example 3](https://github.com/ARS-toscana/GenerateTDDataset/tree/main/Examples/Example%302) we revisit the scenario similar to Example 2 but with different assumptions regarding the handling of unobserved periods for the variables in the second dataset. The assumptions include diabetes being assumed chronic with a baseline value, most_recent_vaccine assumed observed when administered, and periods of use_of_aspirin assumed observed with an assumption of 0 for unobserved periods. This example displays the functionality of assigning baseline values, handling unobserved periods with specific assumptions, defining default values for unobserved periods, and specifying certain variables as having definite values.
+
+
+Cohort and Variables Dataset (cohort_and_vars.csv):
+
+| person_id | study_entry | study_exit | st_d | end_d | in_study | city         |
+|-----------|-------------|------------|------|-------|----------|--------------|
+| P01       | 1           | 500        | 1    | 200   | 1        | Rome         |
+| P01       | 1           | 500        | 201  | 300   | 1        | Nairobi      |
+| P01       | 1           | 500        | 301  | 500   | 1        | Vancouver    |
+| P02       | 1           | 500        | 1    | 150   | 1        | Sidney       |
+| P02       | 1           | 500        | 151  | 500   | 1        | Rio de Janeiro |
+| P03       | 1           | 500        | 1    | 500   | 1        | Shanghai     |
+| P04       | 1           | 500        | 1    | 500   | 1        | Lahore       |
+
+Other Variables Dataset (other_vars.csv):
+
+| person_id | st_d | end_d | diabetes | most_recent_vaccine | use_of_aspirin |
+|-----------|------|-------|----------|---------------------|----------------|
+| P01       | 10   | 200   | 1        |                     | 1              |
+| P01       | 201  | 250   | 1        | 201                 | 0              |
+| P02       | 200  | 500   | 1        |                     | 1              |
+| P03       | 400  | 500   |          | 400                 | 1              |
+
+Function Call
+
+```
+
+outputTD <- GenerateTDDataset(datasets = list(cohort_and_vars,other_vars),
+                              UoO_vars = c("person_id","person_id"),
+                              start_d_vars = c("st_d","st_d"),
+                              end_d_vars = c("end_d","end_d"),
+                              TD_variables = list(list("in_study","city"),list("diabetes","most_recent_vaccine","use_of_aspirin")),
+                              keep_auxiliary_variables = T,
+                              keep_periods_observed_by = "first",
+                              baseline_value = list(
+                                "diabetes" = 0
+                              ),
+                              default_value_for_unobserved = list(
+                                "use_of_aspirin" = 0
+                              ),
+                              TD_variables_with_definite_value = c("diabetes","most_recent_vaccine"),
+                              keep_UoOs_observed_by = "first"
+                              )
+                              
+```
+
+Output (output.csv):
+
+
+
+
+[Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
