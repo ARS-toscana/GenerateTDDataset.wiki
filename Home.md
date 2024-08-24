@@ -90,17 +90,26 @@ output <- GenerateTDDataset(datasets,
 
 <b>Arguments describing the input</b>
 
-<i>datasets</i>: pair of data.table objects
+<i>datasets</i>
 
-<i>UoO_vars</i>: pair of variable names: variable in either dataset where the identifier of the unit of observation is stored
+Pair of data.table objects entering the function
 
-<i>start_d_vars</i>: pair of variable names: variable in either dataset where the start of validity of the record is stored
+<i>UoO_vars</i>
 
-<i>end_d_vars</i>: pair of variable names: variable in either dataset where the end of validity of the record is stored
+Pair of variable names: variable in either dataset where the identifier of the unit of observation is stored
 
-<i>TD_variables</i>: pair of lists of variable names: groups of time-dependent variables in either dataset
+<i>start_d_vars</i>
 
-<b>Arguments describing the options for the output</b>
+Pair of variable names: variables in either dataset where the start of validity of the record is stored
+
+<i>end_d_vars</i>
+
+Pair of variable names: variable in either dataset where the end of validity of the record is stored
+
+<i>TD_variables</i>
+
+Pair of lists of variable names: groups of time-dependent variables in either dataset
+
 <b>Arguments describing the options for the output</b>
 
 <i>keep_periods_observed_by (default: 'either')</i>
@@ -121,13 +130,21 @@ This character argument has the following admitted values
 - second: it means that all UoOs observed in the second input dataset are retained, irrespective of whether they are observed in the first 
 - both: it means only UoOs observed in both input datasets are retained 
 
-<i>keep_auxiliary_variables (default: F)</i>: Determines whether 6 auxiliary variables calculated by the function are included in the output dataset
+<i>keep_auxiliary_variables (default: F)</i>
 
-<i>default_value_for_unobserved</i>: Default value for time-dependent variables during unobserved periods
+Boolean. Determines whether 6 auxiliary variables calculated by the function are included in the output dataset
 
-<i>baseline_value</i>: Baseline value for time-dependent variables
+<i>default_value_for_unobserved</i>
 
-<i>TD_variables_with_definite_value</i>: List of variables that extend the last observed value to the future until a new observed value is encountered
+This list of lists has as arguments elements of the argument TD_variables. The element of the list corresponding to a TD variable must be of the same type as the variable, and contains the default value for that TD variable during unobserved periods. See Example 3 below.
+
+<i>baseline_value</i>
+
+This list of lists has as arguments elements of the argument TD_variables. The element of the list corresponding to a TD variable must be of the same type as the variable, and contains the baseline value for that TD variable. See Example 3 below.
+
+<i>TD_variables_with_definite_value</i>
+
+This list contains elements of the argument TD_variables. The TD variables listed here extend the last observed value to the future until a new observed value is encountered
 
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
