@@ -146,6 +146,9 @@ This list of lists has as arguments elements of the argument TD_variables. The e
 
 This list contains elements of the argument TD_variables. The TD variables listed here extend the last observed value to the future until a new observed value is encountered
 
+<i>TD_variables_with_definite_value_until_unobserved</i>
+
+This is the list of variables that extend the last observed value to the future, until either there is a new observed value, or the UoO becomes unobserved by the input dataset in which the variable is observed: the difference with TD_variables_with_definite_value are that, on the one hand, missing values in observed periods are also replaced, but on the other, unobserved periods are not replaced. if a variable is listed here, then it cannot have a value in default_value_for_unobserved nor in TD_variables_with_definite_value. note that missing values in observed periods are considered observed values and are never replaced
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateTDDataset/wiki#contents)
 
